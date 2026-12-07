@@ -1,0 +1,8 @@
+metric,value
+r2_log,0.138
+mae,2741.0
+medae,1825.0
+rmse,4053.0
+baseline_mae,2729.0
+baseline_medae,2330.0
+n_products,45.0

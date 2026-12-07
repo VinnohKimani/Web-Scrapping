@@ -1,0 +1,36 @@
+======================================================================
+STEP 1 — CLEANING COMPLETE
+======================================================================
+Raw scraped rows ................ 155
+After removing duplicate titles . 146
+After removing non-console items  120
+
+How much usable data each variable has:
+  price            120 rows
+  orders           118 rows
+  screen_in         45 rows
+  storage_gb        33 rows
+  built_in_games    34 rows
+
+Saved clean dataset -> data/aliexpress_clean.csv
+
+COLUMN DICTIONARY (what each column in the clean file means):
+  page_scraped      which search page the item came from (1-5)
+  title             product name
+  url               link to the product
+  price             current price in KES (number, not text)
+  orig_price        price before discount in KES
+  orders            units sold (from the product URL)
+  discount_pct      percent knocked off the original price
+  screen_in         screen size in inches (blank if not stated)
+  storage_gb        storage in GB (blank if not stated)
+  built_in_games    number of games advertised (blank if none)
+  is_4k             1 if title says 4K, else 0
+  wireless          1 if title says wireless, else 0
+  double_controller 1 if title says double controller, else 0
+  retro             1 if title says retro, else 0
+  handheld          1 if title says handheld/portable, else 0
+  known_brand       1 if a recognised brand is named, else 0
+  title_len         number of characters in the title
+  n_words           number of words in the title
+  log_price         log(price), used by the prediction model

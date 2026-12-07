@@ -5,8 +5,13 @@ name = "pypi"
 
 [packages]
 pandas = "*"
+numpy = "*"
 playwright = "*"
 beautifulsoup4 = "*"
+scipy = "*"
+scikit-learn = "*"
+matplotlib = "*"
+seaborn = "*"
 
 [dev-packages]
 

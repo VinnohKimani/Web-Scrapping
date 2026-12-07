@@ -27,9 +27,19 @@ The current dataset contains **155 unique products** across 5 pages.
 ```
 web-scraping/
 ├── scraper.py                 # The scraper itself
+├── ANALYSIS.md                # Written report for the analysis assignment
 ├── Pipfile / Pipfile.lock     # Dependency definitions (pipenv)
 ├── data/
-│   └── aliexpress_games.csv   # Scraped output
+│   ├── aliexpress_games.csv   # Scraped output (raw)
+│   ├── aliexpress_clean.csv   # Cleaned data with numeric variables
+│   └── price_predictions.csv  # Actual vs predicted prices
+├── analysis/
+│   ├── 01_clean_data.py       # Step 1: clean the raw scrape
+│   ├── 02_correlation.py      # Step 2: correlation results + charts
+│   ├── 03_prediction.py       # Step 3: price model + predictions
+│   ├── README.md              # Beginner-friendly guide to the scripts
+│   ├── figures/               # Charts used in the report
+│   └── results/               # Tables and saved console output
 └── README.md
 ```
 
@@ -107,6 +117,29 @@ df.to_csv(OUTPUT_FILE, index=False)
 ```
 
 De-duplicating on `title` + `url` is important because sponsored/recommended products often appear on multiple pages. The result is written to `data/aliexpress_games.csv`.
+
+## Analysis: correlation & prediction
+
+The `analysis/` folder turns the scraped CSV into a finished analysis, in three
+numbered steps that read like a story. Step 1 recovers numeric prices and
+**units sold** (hidden in the product URL), extracts specs from the titles
+(screen size, storage, built-in games) and writes a clean dataset. Step 2 tests
+correlations with **Spearman's rho + p-values** and draws charts. Step 3 fits a
+**log-price regression** on screen size and storage, evaluated with 5-fold
+cross-validation.
+
+```bash
+pipenv install
+pipenv run python analysis/01_clean_data.py
+pipenv run python analysis/02_correlation.py
+pipenv run python analysis/03_prediction.py
+```
+
+Start with **[`analysis/README.md`](analysis/README.md)** for a plain-English
+walkthrough of every script, output and term. The assignment write-up is in
+**[`ANALYSIS.md`](ANALYSIS.md)**. In short: bigger screens and bigger built-in
+game libraries are significantly associated with higher prices, while **price
+has no relationship with units sold**.
 
 ## Running it
 

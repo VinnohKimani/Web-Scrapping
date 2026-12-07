@@ -1,0 +1,9 @@
+variables,n,spearman_rho,pearson_r,p_value,significant_5pct,question
+price ~ orders,118,0.051,-0.009,0.5840694591207968,no,Do cheaper listings sell more units?
+price ~ screen_in,45,0.41,0.472,0.0051753792830159335,yes,Does a bigger screen mean a higher price?
+price ~ built_in_games,34,0.483,0.395,0.0037786412636388626,yes,Does a bigger built-in games library mean a higher price?
+price ~ storage_gb,33,0.245,0.634,0.16990908246622824,no,Does more storage mean a higher price?
+price ~ n_words,120,0.049,-0.022,0.5983641974915018,no,"Do longer, more detailed titles cost more?"
+discount_pct ~ orig_price,120,0.304,0.261,0.0007397991454689791,yes,Are expensive items discounted harder?
+screen_in ~ storage_gb,14,-0.547,-0.251,0.042847347861423565,yes,Are bigger screens paired with more storage?
+price ~ orig_price,120,0.854,0.869,3.0673497127533866e-35,yes,Sanity check: does current price track the original price?

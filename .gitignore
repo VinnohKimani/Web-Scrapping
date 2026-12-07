@@ -1,0 +1,12 @@
+# Python
+__pycache__/
+*.pyc
+
+# Local virtual environments
+.venv/
+venv/
+
+# Editor / OS noise
+.DS_Store
+.idea/
+.vscode/
